@@ -55,7 +55,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .dos{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
 .caja{border-radius:16px;padding:26px}
 .caja .ab{font-size:42px}.caja p{margin:8px 0 0}
-.cant{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 16px}
+.cant{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 16px}
 .cant button{border-radius:14px;border-color:#ffffff88;background:#ffffff1f;color:#fff;font:400 36px/1 "Archivo Black",sans-serif;padding:24px 6px}
 .cant button[aria-pressed=true]{background:#fff;color:var(--r)}
 .panel{background:#fff;color:var(--t);border-radius:16px;padding:26px;display:grid;grid-template-columns:1fr 280px;gap:26px}
@@ -93,14 +93,14 @@ footer a{display:block;padding:6px 0}footer .ab{font-size:28px}
 @media(max-width:760px){
  section{padding:52px 0}.hero{padding:20px 0 60px}
  .hero .w,.dos,.panel,.mas,.g2,footer .w{grid-template-columns:1fr}
- .cant{grid-template-columns:1fr 1fr}.panel,.reg{padding:20px}
+ .cant button{font-size:28px}.panel,.reg{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="aviso" id="aviso">Borrador de diseño · Textos, cuenta bancaria y enlaces pendientes de validar por el partido</div>
-<header class="rojo top"><div class="w"><div><span class="ab">GINO ALCALDE</span><small>PSOE Murcia</small></div><a class="btn bb" href="#donar">Dona</a></div></header>
+<header class="rojo top"><div class="w"><div><span class="ab">GINO ALCALDE</span><small>PSOE Murcia</small></div></div></header>
 <main>
 <section class="rojo hero"><div class="w"><div>
 <h1>Quiero diseñar la Murcia que viene contigo, <span>y te necesito</span></h1>
@@ -115,12 +115,11 @@ footer a{display:block;padding:6px 0}footer .ab{font-size:28px}
 
 <section class="rojo" id="donar"><div class="w">
 <p class="k">Quiero donar</p><h2>Elige tu aportación</h2>
-<div class="cant" id="cant"><button type="button" data-v="20">20€</button><button type="button" data-v="50">50€</button><button type="button" data-v="100">100€</button><button type="button" data-v="200">200€</button></div>
+<div class="cant" id="cant"><button type="button" data-v="50">50€</button><button type="button" data-v="100">100€</button><button type="button" data-v="250">250€</button></div>
 <div class="panel"><div>
-<div class="pil" id="frec"><button type="button" data-v="Una vez">Una vez</button><button type="button" data-v="Cada mes">Cada mes</button></div>
 <div class="pil" id="mili"><button type="button" data-v="No">No soy militante</button><button type="button" data-v="Sí">Soy militante</button></div>
 <label class="otra">Otra cantidad (€)<input id="otra" type="number" min="1" max="50000" step="0.01" inputmode="decimal"></label></div>
-<div class="cta" aria-live="polite"><div><span id="l1"></span><b id="c1"></b></div><div><span>Te desgravas</span><b id="c2"></b></div><div class="f"><span>A ti te cuesta</span><b id="c3"></b></div></div></div>
+<div class="cta" aria-live="polite"><div><span>El proyecto recibe</span><b id="c1"></b></div><div><span>Te desgravas</span><b id="c2"></b></div><div class="f"><span>A ti te cuesta</span><b id="c3"></b></div></div></div>
 
 <form class="reg" id="fdona" data-tipo="donacion"><h3>Dinos quién eres</h3>
 <p>Al registrarte te damos los datos para hacer la transferencia.</p>
@@ -130,7 +129,6 @@ footer a{display:block;padding:6px 0}footer .ab{font-size:28px}
 <label class="ck"><input type="checkbox" name="consentimiento" value="si" required><span>Acepto que usen mis datos para gestionar esta solicitud. <a href="#legal">Más información</a></span></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="br" type="submit">QUIERO DONAR</button><div class="res" role="status" hidden></div></form>
 <div class="reg" id="gracias" tabindex="-1" hidden></div>
-<p class="peq">Donaciones nominativas. Máximo 50.000 € al año por persona.</p>
 
 <details><summary>Desgrávate hasta el 80 % de lo que donas</summary><div class="g2">
 <div><b>Si no eres militante</b><p>Hasta 250 €: te desgravas el 80 %.</p><p>A partir de 250 €: el 40 % del resto, o el 45 % si repites tres años seguidos con una cantidad igual o mayor.</p><p>Ejemplo: donas 250 €, recuperas 200 € en la renta y a ti te cuesta 50 €.</p><p class="peq">Ley Orgánica 8/2007 (art. 12) y Ley 49/2002 de mecenazgo. Consulta vinculante V0365-24.</p></div>
@@ -138,7 +136,7 @@ footer a{display:block;padding:6px 0}footer .ab{font-size:28px}
 <p class="peq">Cálculo orientativo. Depende de tu declaración y de tus otras donaciones del año.</p></details>
 </div></section>
 
-<section id="ayudar"><div class="w"><p class="k" style="color:var(--r)">Más allá del dinero</p><h2>¿Quieres ayudar de otra manera?</h2>
+<section id="ayudar"><div class="w"><h2>¿Quieres ayudar de otra manera?</h2>
 <div class="mas">
 <div class="tarj rojo"><h3>Hazte voluntario/a</h3><p>Hay sitio para cualquier tiempo y talento.</p><button class="bb abre" type="button" aria-expanded="false">Me apunto</button>
 <form data-tipo="voluntariado" hidden>
@@ -148,32 +146,29 @@ footer a{display:block;padding:6px 0}footer .ab{font-size:28px}
 <label class="ck"><input type="checkbox" name="tareas" value="Actos y encuentros">Apoyo en actos y encuentros</label>
 <label class="ck"><input type="checkbox" name="tareas" value="Redes, fotos y vídeo">Redes sociales, fotos y vídeo</label>
 <label class="ck"><input type="checkbox" name="tareas" value="Lo que haga falta">Lo que haga falta</label>
-<label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label><label>Teléfono o correo<input name="contacto" required maxlength="120"></label><label>Barrio o pedanía<input name="barrio" maxlength="120"></label><label class="ck"><input type="checkbox" name="consentimiento" value="si" required><span>Acepto que usen mis datos para gestionar esta solicitud. <a href="#legal">Más información</a></span></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="bb" type="submit">Enviar</button><div class="res" role="status" hidden></div></form></div>
+<label>Nombre y apellidos<input name="nombre" required maxlength="120" autocomplete="name"></label><label>Teléfono<input name="telefono" type="tel" inputmode="tel" required minlength="9" maxlength="20" autocomplete="tel"></label><label>Correo electrónico<input name="correo" type="email" required maxlength="120" autocomplete="email"></label><label>Barrio o pedanía<input name="barrio" maxlength="120"></label><label class="ck"><input type="checkbox" name="consentimiento" value="si" required><span>Acepto que usen mis datos para gestionar esta solicitud. <a href="#legal">Más información</a></span></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="bb" type="submit">Enviar</button><div class="res" role="status" hidden></div></form></div>
 <div class="tarj"><h3>¿Algo más serio?</h3><p>Afíliate y participa en las decisiones del proyecto socialista en Murcia.</p><button class="br abre" id="bafi" type="button" aria-expanded="false">Quiero afiliarme</button>
-<form data-tipo="afiliacion" hidden><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label><label>Teléfono o correo<input name="contacto" required maxlength="120"></label><label>Barrio o pedanía<input name="barrio" maxlength="120"></label><label class="ck"><input type="checkbox" name="consentimiento" value="si" required><span>Acepto que usen mis datos para gestionar esta solicitud. <a href="#legal">Más información</a></span></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="br" type="submit">Enviar</button><div class="res" role="status" hidden></div></form></div>
+<form data-tipo="afiliacion" hidden><label>Nombre y apellidos<input name="nombre" required maxlength="120" autocomplete="name"></label><label>Teléfono<input name="telefono" type="tel" inputmode="tel" required minlength="9" maxlength="20" autocomplete="tel"></label><label>Correo electrónico<input name="correo" type="email" required maxlength="120" autocomplete="email"></label><label>Barrio o pedanía<input name="barrio" maxlength="120"></label><label class="ck"><input type="checkbox" name="consentimiento" value="si" required><span>Acepto que usen mis datos para gestionar esta solicitud. <a href="#legal">Más información</a></span></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="br" type="submit">Enviar</button><div class="res" role="status" hidden></div></form></div>
 <div class="tarj"><h3>Haz tus aportaciones</h3><p>¿Qué necesita tu barrio o tu pedanía? Cuéntanoslo y ayúdanos a diseñar la Murcia que viene.</p><button class="br abre" type="button" aria-expanded="false">Aportar ideas</button>
 <form data-tipo="idea" hidden><label>Tu idea<textarea name="idea" rows="5" required maxlength="2000"></textarea></label><label>Nombre<input name="nombre" required maxlength="120" autocomplete="name"></label><label>Teléfono o correo<input name="contacto" required maxlength="120"></label><label>Barrio o pedanía<input name="barrio" maxlength="120"></label><label class="ck"><input type="checkbox" name="consentimiento" value="si" required><span>Acepto que usen mis datos para gestionar esta solicitud. <a href="#legal">Más información</a></span></label><input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="br" type="submit">Enviar</button><div class="res" role="status" hidden></div></form></div>
 </div>
-<div class="legal" id="legal"><p><b>Información legal.</b> Las donaciones a partidos políticos se rigen por la Ley Orgánica 8/2007 de financiación de los partidos políticos: no se admiten donaciones anónimas, deben ingresarse en la cuenta específica del partido e identificar a la persona donante.</p>
+<div class="legal" id="legal"><p><b>Información legal.</b> Las donaciones a partidos políticos se rigen por la Ley Orgánica 8/2007 de financiación de los partidos políticos: no se admiten donaciones anónimas, deben ingresarse en la cuenta específica del partido e identificar a la persona donante. Donaciones nominativas. Máximo 50.000 € al año por persona.</p>
 <p><b>Protección de datos.</b> Responsable: <span id="resp"></span>. Usamos tus datos solo para gestionar lo que nos pides en cada formulario, con tu consentimiento explícito, porque pueden revelar tu ideología. Se guardan en Google Workspace o Google Drive. Puedes retirar el consentimiento y pedir acceso, rectificación o supresión<span id="escribe"></span>. También puedes reclamar ante la Agencia Española de Protección de Datos. <a id="priv" hidden>Política de privacidad completa</a></p></div>
 </div></section></main>
 <footer class="rojo"><div class="w"><div><div class="ab">GINO ALCALDE</div><p>PSOE Murcia</p></div><div id="redes"><b>Redes</b></div><div><b>Contacto</b><a id="mail" hidden></a><a href="#ayudar">Voluntariado</a><a href="#ayudar">Afiliación</a></div></div></footer>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const est={cantidad:50,frecuencia:"Una vez",militante:"No"};
+const est={cantidad:50,militante:"No"};
 const eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
 function pinta(){
- const n=est.cantidad||0,a=est.frecuencia==="Cada mes"?n*12:n;
+ const n=est.cantidad||0,a=n;
  const d=est.militante==="Sí"?Math.min(a,600)*.2:Math.min(a,250)*.8+Math.max(a-250,0)*.4;
- $("#l1").textContent=est.frecuencia==="Cada mes"?"El proyecto recibe al año":"El proyecto recibe";
  $("#c1").textContent=eur(a);$("#c2").textContent=eur(d);$("#c3").textContent=eur(a-d);
  $$("#cant button").forEach(b=>b.setAttribute("aria-pressed",!$("#otra").value&&+b.dataset.v===n));
- $$("#frec button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===est.frecuencia));
  $$("#mili button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===est.militante));
 }
 $$("#cant button").forEach(b=>b.onclick=()=>{$("#otra").value="";est.cantidad=+b.dataset.v;pinta()});
-$$("#frec button").forEach(b=>b.onclick=()=>{est.frecuencia=b.dataset.v;pinta()});
 $$("#mili button").forEach(b=>b.onclick=()=>{est.militante=b.dataset.v;pinta()});
 $("#otra").oninput=e=>{est.cantidad=e.target.value===""?50:+e.target.value;pinta()};
 pinta();
@@ -186,7 +181,7 @@ function gracias(r,d){
  const h=document.createElement("h3");h.textContent="Gracias, "+d.nombre.split(" ")[0];g.append(h);
  const p=document.createElement("p");g.append(p);
  if(r.iban){
-  p.textContent=d.frecuencia==="Cada mes"?"Ya estás en la lista. Programa en tu banco una transferencia mensual con estos datos:":"Ya estás en la lista. Haz la transferencia con estos datos:";
+  p.textContent="Ya estás en la lista. Haz la transferencia con estos datos:";
   const dl=document.createElement("dl");dl.className="dat";
   dato(dl,"Importe",eur(d.cantidad));dato(dl,"Titular",r.titular);dato(dl,"IBAN",r.iban);dato(dl,"Concepto",d.nombre+" + tu DNI + "+r.ref);
   const c=document.createElement("button");c.type="button";c.className="br";c.textContent="Copiar IBAN";
